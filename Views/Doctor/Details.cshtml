@@ -1,0 +1,105 @@
+﻿@model MedicalOffice.Models.Doctor
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Doctor</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FirstName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.MiddleName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.MiddleName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.LastName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(Model => Model.DoctorSpecialties)
+        </dt>
+        <dd class="col-sm-10">
+            @{
+                int specCount = Model.DoctorSpecialties.Count;
+                if (specCount > 0)
+                {
+                    string firstSpec = Model.DoctorSpecialties.FirstOrDefault().Specialty.SpecialtyName;
+                    if (specCount > 1)
+                    {
+                        string specList = "";
+                        var s = Model.DoctorSpecialties.ToList();
+                        for (int i = 1; i < specCount; i++)
+                        {
+                            specList += s[i].Specialty.SpecialtyName + "<br />";
+                        }
+                        <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecialty@(Model.Id)"
+                           aria-expanded="false" aris-controls="collapseSpecialty@(Model.Id)">
+                            @firstSpec <span class="badge bg-info">@specCount</span>
+                        </a>
+                        <div class="collapse" id="collapseSpecialty@(Model.Id)">
+                            @Html.Raw(specList)
+                        </div>
+                    }
+                    else
+                    {
+                        @firstSpec
+                    }
+                }
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Patients)
+        </dt>
+        <dd class="col-sm-10">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Patients.FirstOrDefault().FullName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Patients.FirstOrDefault().Age)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Patients.FirstOrDefault().Phone)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(var item in Model.Patients)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Patient" asp-action="Details"
+                                    asp-route-id="@item.Id">@Html.DisplayFor(modelItem => item.FullName)</a>
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Age)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PhoneFormtted)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<MedicalOffice.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Summary)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DoctorSpecialties)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Summary)
+                </td>
+                <td>
+                    @{
+                        int specCount = item.DoctorSpecialties.Count;
+                        if(specCount>0)
+                        {
+                            string firstSpec = item.DoctorSpecialties.FirstOrDefault().Specialty.SpecialtyName;
+                            if (specCount > 1)
+                            {
+                                string specList = "";
+                                var s = item.DoctorSpecialties.ToList();
+                                for(int i=1; i< specCount; i++)
+                                {
+                                    specList += s[i].Specialty.SpecialtyName + "<br />";
+                                }
+                                <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecialty@(item.Id)"
+                                    aria-expanded="false" aris-controls="collapseSpecialty@(item.Id)">
+                                    @firstSpec <span class="badge bg-info" >@specCount</span> 
+                                    </a>
+                                <div class="collapse" id="collapseSpecialty@(item.Id)">
+                                    @Html.Raw(specList)
+                                </div>
+                            }
+                            else{
+                                @firstSpec
+                            }
+                        }
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

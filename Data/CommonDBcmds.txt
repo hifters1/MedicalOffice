@@ -1,0 +1,9 @@
+﻿Install-Package Microsoft.EntityFrameworkCore.Sqlite
+
+Add-Migration -Context ApplicationDbContext -OutputDir Data\Migrations Initial
+
+Add-Migration -Context MedicalOfficeDbContext -OutputDir Data\MO_Migrations Initial
+
+update-database -Context ApplicationDbContext
+
+update-database -Context MedicalOfficeDbContext 
